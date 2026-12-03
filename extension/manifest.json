@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ClauseRadar",
+  "version": "1.0.0",
+  "description": "Screen contracts for fine-print risks with exact quotes, email drafts, and local reports.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "storage", "sidePanel"],
+  "icons": {"16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png"},
+  "action": {
+    "default_title": "Open ClauseRadar",
+    "default_icon": {"16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png"}
+  },
+  "background": {"service_worker": "worker.mjs", "type": "module"},
+  "side_panel": {"default_path": "panel.html"},
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src https://api.anthropic.com; base-uri 'none'; form-action 'none'"
+  }
+}

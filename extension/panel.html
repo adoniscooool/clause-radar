@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ClauseRadar — Contract screening</title>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="masthead"><div class="frame brand"><span class="mark" aria-hidden="true"></span>ClauseRadar <span class="edition">V1.0</span></div></header>
+<main class="frame">
+  <header class="intro"><p class="kicker">CONTRACT SCREENING <span>●</span> LOCAL MODE</p><h1>Read the fine print.</h1><p>Find renewal traps, hidden fees, and restrictive terms. Every flag includes the exact contract wording.</p></header>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="input-title">
+      <div class="section-head"><h2 id="input-title">Contract text</h2><span id="count">0 characters</span></div>
+      <label class="visually-hidden" for="source">Contract text</label>
+      <textarea id="source" rows="11" placeholder="Paste contract text to scan"></textarea>
+      <p class="helper" id="selection-help" hidden>Drag selected text from the tab into this box, or copy and paste it. Pasted or dropped text scans automatically.</p>
+      <div class="actions"><button type="button" id="scan">Scan text <span aria-hidden="true">↗</span></button><button type="button" id="clear" class="secondary">Clear</button></div>
+      <div class="samples"><h3>Try a synthetic contract</h3><div id="samples" class="chips"></div></div>
+    </section>
+    <section class="panel findings" aria-labelledby="findings-title">
+      <div class="section-head"><h2 id="findings-title" tabindex="-1">Findings</h2><span id="summary">Awaiting text</span></div>
+      <p id="status" class="helper" role="status">Paste text or select a sample to start.</p>
+      <div id="findings"></div>
+      <div id="output" hidden>
+        <h3>Export report</h3><div class="chips" id="exports"><button data-export="md">Markdown</button><button data-export="csv">CSV</button><button data-export="html">Printable HTML</button></div>
+        <div id="draft-section" hidden><h3>Draft an email</h3><p class="helper" id="template-note"></p><label for="mode">Template</label>
+        <select id="mode"><option value="negotiate">Negotiate terms</option><option value="optout">Opt out or cancel</option><option value="redline">Request redlines</option></select>
+        <label for="draft">Editable draft</label><textarea id="draft" rows="8" spellcheck="false"></textarea>
+        <div class="actions"><button id="copy" class="secondary">Copy draft</button><span id="copy-status" role="status"></span></div></div>
+      </div>
+    </section>
+  </div>
+  <details id="review" class="panel review"><summary>Optional AI deep review</summary>
+    <p class="helper">Off by default. Requires internet and your own Anthropic API key. Anthropic receives only the preview below and your key to authenticate. Provider charges and data policies apply.</p>
+    <button id="preview-button" class="secondary">Prepare redaction preview</button>
+    <div id="review-form" hidden>
+      <label for="preview">Editable text to send</label><p id="redaction-help" class="helper">Review and remove names, addresses, and other confidential details. Automatic masking covers common contact and ID formats.</p>
+      <textarea id="preview" rows="6" aria-describedby="redaction-help"></textarea>
+      <label for="key">Anthropic API key</label><input id="key" type="password" autocomplete="off" spellcheck="false">
+      <label for="model">Claude model ID</label><input id="model" type="text" spellcheck="false">
+      <label class="consent"><input id="consent" type="checkbox"> I consent to sending this exact preview to Anthropic for this request.</label>
+      <div class="actions"><button id="send" disabled>Send approved preview</button><button class="secondary" id="cancel-review">Discard review</button></div>
+    </div>
+    <p id="ai-status" role="status"></p><div id="ai-findings"></div>
+  </details>
+  <footer><strong>Informational screening tool, not legal advice.</strong> Review the full agreement before relying on any result. <a id="privacy" href="./privacy.html">Privacy</a></footer>
+</main>
+</body>
+</html>
